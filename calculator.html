@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROI calculator | Caye Smart X | Fika</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="A site ROI calculator for Caye Smart X versus a traditional espresso bar.">
+  <meta property="og:title" content="ROI calculator | Caye Smart X | Fika">
+  <meta property="og:description" content="A site ROI calculator for Caye Smart X versus a traditional espresso bar.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Caye Smart X, distributed in New Zealand by Fika">
+        <img class="brand-logo" src="assets/caye-logo-white.svg" alt="Caye" width="150" height="36">
+        <span class="brand-sub">Distributed by Fika NZ</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        
+      <div class="nav-item">
+        <button class="nav-menu-btn" aria-expanded="false" aria-controls="menu-who">Who it&#x27;s for<span class="caret" aria-hidden="true"></span></button>
+        <div class="nav-menu" id="menu-who"><a href="for/roasters.html">Coffee roasters</a><a href="for/cafes.html">Cafés</a><a href="for/baristas.html">Baristas</a><a href="for/workplaces.html">Workplaces</a><a href="for/customers.html">Coffee customers</a><a href="for/partners.html">Investors &amp; partners</a></div>
+      </div><a href="calculator.html" class="active">Calculator</a>
+        <a class="nav-cta" href="index.html#demo">Book a demo</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    
+    <section class="hero hero-sub">
+      <div class="wrap">
+        <p class="eyebrow">Calculator</p>
+        <h1>Your numbers. Your conclusion.</h1>
+        <p class="lede">A site operating-cost model, not a quote. Put in your own cups, labour and waste, read the saving, and decide. Price, lease and payback are on application and modelled with you in person.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap calc-layout">
+        <form class="calc-form" id="roi-form">
+          <h2>Inputs</h2>
+          <label>Cups per day <input type="number" id="cups" value="150" min="1" max="600" step="1"><input type="range" class="range" data-sync="cups" min="1" max="600" step="1" value="150" aria-label="Cups per day"></label>
+          <label>Trading days per year <input type="number" id="days" value="350" min="200" max="365" step="1"></label>
+          <label>Milk share of drinks <input type="number" id="milk" value="0.75" min="0" max="1" step="0.05"><input type="range" class="range" data-sync="milk" min="0" max="1" step="0.05" value="0.75" aria-label="Milk share of drinks"></label>
+          <label>Dose (g) <input type="number" id="dose" value="20" min="8" max="30" step="0.5"></label>
+          <label>Coffee price ($/kg) <input type="number" id="coffee" value="36" min="20" max="80" step="1"></label>
+          <label>Milk price ($/L) <input type="number" id="milkPrice" value="2.30" min="1" max="4" step="0.05"></label>
+          <label>Milk serve (ml) <input type="number" id="serve" value="180" min="100" max="300" step="10"></label>
+          <label>Loaded labour rate ($/h) <input type="number" id="wage" value="33.88" min="20" max="60" step="0.5"><input type="range" class="range" data-sync="wage" min="20" max="60" step="0.5" value="33.88" aria-label="Loaded labour rate"></label>
+          <label>Labour realisation <input type="number" id="realisation" value="0.50" min="0" max="1" step="0.05"><input type="range" class="range" data-sync="realisation" min="0" max="1" step="0.05" value="0.50" aria-label="Labour realisation"></label>
+          <label>Traditional coffee waste <input type="number" id="wasteCoffeeT" value="0.08" min="0" max="0.3" step="0.01"></label>
+          <label>Caye coffee waste <input type="number" id="wasteCoffeeC" value="0.03" min="0" max="0.3" step="0.01"></label>
+          <label>Traditional milk waste <input type="number" id="wasteMilkT" value="0.15" min="0" max="0.4" step="0.01"></label>
+          <label>Caye milk waste <input type="number" id="wasteMilkC" value="0.03" min="0" max="0.4" step="0.01"></label>
+          <label>Traditional maintenance ($/yr) <input type="number" id="maintT" value="1200" min="0" max="10000" step="100"></label>
+          <label>Caye service ($/yr, as quoted) <input type="number" id="maintC" placeholder="Your quote" min="0" max="10000" step="100"></label>
+          <label>Caye price ($, as quoted) <input type="number" id="capC" placeholder="Your quote" min="0" max="150000" step="500"></label>
+          <label>Traditional price ($) <input type="number" id="capT" value="46000" min="0" max="150000" step="1000"></label>
+          <label>Caye lease ($/month, as quoted) <input type="number" id="lease" placeholder="Your quote" min="0" max="5000" step="50"></label>
+        </form>
+
+        <div class="calc-results" aria-live="polite">
+          <h2>Results</h2>
+          <div class="result-grid">
+            <div class="result"><span>Traditional operating</span><strong id="opT">$0</strong></div>
+            <div class="result"><span>Caye operating (before capital)</span><strong id="opC">$0</strong></div>
+            <div class="result"><span>Operating cash saving</span><strong id="opSaving">$0</strong></div>
+            <div class="result"><span>Net annual saving after capital</span><strong id="netBuy">&mdash;</strong></div>
+            <div class="result"><span>Net lease saving</span><strong id="netLease">&mdash;</strong></div>
+            <div class="result"><span>Payback on incremental capital</span><strong id="payback">&mdash;</strong></div>
+            <div class="result"><span>Hours released</span><strong id="hours">0</strong></div>
+            <div class="result"><span>Capacity value</span><strong id="capacity">$0</strong></div>
+          </div>
+          <p class="small" id="calc-note">Adjust the inputs. Positive savings mean Caye is cheaper on an annual cash basis. Enter the price and lease you are quoted to see payback; we do not publish Fika's pricing.</p>
+          <p class="small">This model is a decision aid, not a quote. It excludes rent, fit-out, cups, POS and financing fees. Caye performance, waste and service require field validation.</p>
+          <div class="share-row">
+            <button class="button button-ghost" type="button" id="copy-link">Copy scenario link</button>
+            <a class="button" id="email-scenario" href="mailto:?subject=Caye%20Smart%20X%20scenario%20for%20review">Email to your team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow">Market gauge</p>
+        <h2>The same machine, priced by market.</h2>
+        <p class="lede">Advertised prices from around the world, converted to NZD. Slide across the markets to see what the same machine is listed at elsewhere — and how that sits against a traditional bar. Fika's price is not on this slider.</p>
+        <div class="calc-layout">
+          <div class="calc-form">
+            <h2>Market</h2>
+            <label class="gauge-span">Lowest to highest advertised <input type="range" class="range" id="market" min="0" max="5" step="1" value="2" aria-label="Market"></label>
+            <div class="gauge-labels gauge-span"><span>Malaysia, ~NZ$22k</span><span>US authorised, ~NZ$53k</span></div>
+            <p class="small gauge-span">Advertised, not quotes. Configurations, taxes and channels differ; these are reference points, not like-for-like transactions.</p>
+          </div>
+          <div class="calc-results" aria-live="polite">
+            <h2>What that means</h2>
+            <div class="result-grid">
+              <div class="result"><span>Market</span><strong id="marketName">Australia</strong></div>
+              <div class="result"><span>Advertised price (NZD)</span><strong id="marketPrice">&mdash;</strong></div>
+              <div class="result" style="grid-column:1/-1"><span>Listing basis</span><strong id="marketNote" class="text-value">&mdash;</strong></div>
+              <div class="result" style="grid-column:1/-1"><span>Against a traditional bar</span><strong id="marketVsTrad">&mdash;</strong></div>
+            </div>
+            <p class="small">Converted at the RBNZ fix of 10 December 2026. US prices exclude sales tax and shipping; the US authorised price includes tariffs. The traditional bar figure comes from the calculator above.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cream">
+      <div class="wrap">
+        <p class="eyebrow">Modelled scenarios</p>
+        <h2>What it looks like at current early-adopter terms.</h2>
+        <p class="lede">These are comparative scenarios against market labour, café running costs, consumables and raw materials. They are not quotes, and they do not publish Fika's price.</p>
+        <div class="table-scroll" style="margin-top:20px">
+        <table class="data-table">
+          <thead><tr><th>Cups/day</th><th>Net annual saving</th><th>Payback</th><th>5-year Caye cost</th><th>5-year traditional cost</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Cups/day">60</td><td data-label="Net annual saving">$4,690</td><td data-label="Payback">0.5 years</td><td data-label="5-year Caye cost">$323,599</td><td data-label="5-year traditional cost">$300,149</td></tr>
+            <tr><td data-label="Cups/day">100</td><td data-label="Net annual saving">$11,634</td><td data-label="Payback">Immediate</td><td data-label="5-year Caye cost">$426,208</td><td data-label="5-year traditional cost">$367,980</td></tr>
+            <tr><td data-label="Cups/day">150</td><td data-label="Net annual saving">$19,248</td><td data-label="Payback">Immediate</td><td data-label="5-year Caye cost">$531,824</td><td data-label="5-year traditional cost">$628,063</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="small">Payback is on the incremental capital over a right-sized traditional bar. Where Caye is cheaper upfront, payback is immediate. Price, lease and service are POA and confirmed in person.</p>
+        <p style="margin-top:18px"><a class="button" href="index.html#demo">See it first hand</a></p>
+      </div>
+    </section>
+
+    <section class="section section-cream">
+      <div class="wrap">
+        <h2>What the model assumes</h2>
+        <div class="three-grid">
+          <div class="card"><h3>Cash, not hope</h3><p>Labour is only counted at the realisation rate you set. Released hours are shown separately. They are not added to the cash saving.</p></div>
+          <div class="card"><h3>Like with like</h3><p>The traditional baseline is a right-sized bar, not a flagship three-group. Change the coffee, milk and wage inputs to match your site.</p></div>
+          <div class="card"><h3>Price, in context</h3><p>We show where Caye sits against traditional bars and publish no single number. List prices vary widely between markets; NZ pricing is on application and confirmed in writing.</p></div>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <img class="footer-logo" src="assets/fika-logo.png" alt="Fika" width="110" height="30">
+        <p class="muted">Caye Smart X, distributed in New Zealand by Fika. 22 Parkhouse Road, Wigram, Christchurch 8042. 0800 232 628.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <p><a href="testimonials.html">Testimonials</a><br><a href="calculator.html">ROI calculator</a><br><a href="for/roasters.html">For roasters</a><br><a href="for/cafes.html">For cafés</a></p>
+      </div>
+      <div>
+        <h4>Important</h4>
+        <p class="muted">This site is a decision aid, not a quote. Caye performance, waste and service claims require field validation. Pricing is by application and confirmed in writing.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>&copy; 2026 Fika. All figures NZD ex-GST unless stated.</span>
+      <span>Sources for every figure are available on request.</span>
+    </div>
+  </footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
