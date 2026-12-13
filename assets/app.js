@@ -78,7 +78,7 @@
     set('hours',Math.round(hoursSaved).toLocaleString('en-NZ'));
     set('capacity',money(capacity));
     if(has('capC')){
-      var capC=num('capC',0), capT=num('capT',46000);
+      var capC=num('capC',0), capT=num('capT',22500);
       var annualCapT=(capT*0.8)/5, annualCapC=(capC*0.85)/5;
       var netBuy=opSaving+(annualCapT-annualCapC);
       set('netBuy',money(netBuy),netBuy<0);
@@ -132,7 +132,7 @@
       set('marketPrice',money(m.price));
       var note=document.getElementById('marketNote');
       if(note){note.textContent=m.note;}
-      var trad=parseFloat(el.capT.value); trad=isNaN(trad)?46000:trad;
+      var trad=parseFloat(el.capT.value); trad=isNaN(trad)?22500:trad;
       var vs=trad-m.price;
       set('marketVsTrad',(vs>=0?'cheaper by ':'more by ')+money(Math.abs(vs)),vs<0?'negative':'');
     };
